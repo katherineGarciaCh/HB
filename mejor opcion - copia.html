@@ -1,0 +1,1889 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101114">
+<title>AKIRA — The Birthday Grand Prix</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#101114;
+  --surface:#191b20;
+  --surface2:#22252c;
+  --text:#f5f5f3;
+  --muted:#a0a2a7;
+  --red:#e51d2a;
+  --gold:#d7b46a;
+  --line:rgba(255,255,255,.12);
+  --max:1120px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+button{font:inherit;cursor:pointer}
+
+.hidden{display:none!important}
+
+.container{
+  width:min(var(--max),calc(100% - 48px));
+  margin:auto;
+}
+
+.condensed{
+  font-family:'Barlow Condensed',sans-serif;
+  text-transform:uppercase;
+}
+
+.muted{color:var(--muted)}
+
+/* HEADER */
+
+.header{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  border-bottom:1px solid var(--line);
+  background:#101114;
+  position:relative;
+  z-index:10;
+}
+
+.brand{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:1.5px;
+}
+
+.brand span{color:var(--red)}
+
+.header-right{
+  display:flex;
+  align-items:center;
+  gap:22px;
+}
+
+.header-label{
+  color:#9a9ba0;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.icon-button{
+  background:none;
+  color:white;
+  border:1px solid var(--line);
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  font-size:17px;
+}
+
+/* HERO */
+
+.hero{
+  min-height:610px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:
+    linear-gradient(90deg,#101114 0%,rgba(16,17,20,.94) 43%,rgba(16,17,20,.55) 100%),
+    linear-gradient(0deg,#101114 0%,transparent 40%),
+    url('https://images.unsplash.com/photo-1774654460617-eec738f3b355?auto=format&fit=crop&w=1800&q=80');
+  background-color:#15171c;
+}
+
+.hero:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 95px,
+      rgba(255,255,255,.018) 96px,
+      rgba(255,255,255,.018) 97px
+    );
+}
+
+.hero-content{
+  width:min(var(--max),calc(100% - 48px));
+  margin:auto;
+  position:relative;
+  z-index:2;
+  padding:90px 0;
+}
+
+.overline{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.overline:before{
+  content:"";
+  width:32px;
+  height:2px;
+  background:var(--red);
+}
+
+.hero h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(72px,11vw,142px);
+  font-weight:900;
+  text-transform:uppercase;
+  line-height:.78;
+  letter-spacing:-2px;
+  margin-top:35px;
+  max-width:780px;
+}
+
+.hero h1 .hero-red{
+  display:block;
+  color:var(--red);
+}
+
+.hero-description{
+  max-width:420px;
+  color:#b5b5b8;
+  font-size:14px;
+  line-height:1.8;
+  margin-top:32px;
+}
+
+.hero-bottom{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  margin-top:35px;
+}
+
+.hero-number{
+  border-left:2px solid var(--red);
+  padding-left:15px;
+}
+
+.hero-number strong{
+  display:block;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:30px;
+}
+
+.hero-number small{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+/* GENERAL BUTTONS */
+
+.button{
+  border:0;
+  padding:15px 24px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;
+  font-size:16px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  transition:.25s;
+}
+
+.button:hover{transform:translateY(-3px)}
+
+.button-red{
+  color:white;
+  background:var(--red);
+}
+
+.button-outline{
+  color:white;
+  background:transparent;
+  border:1px solid var(--line);
+}
+
+.button-gold{
+  color:#171717;
+  background:var(--gold);
+}
+
+/* STARTING LIGHTS */
+
+.start-area{
+  background:#15171c;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:38px 20px;
+  text-align:center;
+}
+
+.start-title{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:3px;
+  margin-bottom:20px;
+}
+
+.light-box{
+  display:inline-flex;
+  gap:12px;
+  padding:13px 20px;
+  background:#090a0c;
+  border:1px solid #383a40;
+  border-radius:8px;
+}
+
+.light{
+  width:25px;
+  height:25px;
+  border-radius:50%;
+  background:#281215;
+  border:2px solid #492026;
+}
+
+.light.active{
+  background:#fa1d2a;
+  box-shadow:0 0 15px #fa1d2a,0 0 30px #fa1d2a66;
+}
+
+.start-status{
+  margin:17px 0;
+  color:var(--gold);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:21px;
+  letter-spacing:2px;
+}
+
+/* GIFT */
+
+.gift-section{
+  padding:105px 20px;
+  text-align:center;
+  background:#101114;
+}
+
+.section-kicker{
+  color:var(--red);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+
+.section-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(38px,6vw,65px);
+  text-transform:uppercase;
+  font-weight:800;
+  margin-top:12px;
+}
+
+/* ANIMATED TITLE */
+
+.letter-anim .la{
+  display:inline-block;
+  opacity:0;
+  animation:letterIn .55s cubic-bezier(.2,.8,.3,1) forwards;
+}
+
+@keyframes letterIn{
+  from{
+    opacity:0;
+    transform:translateY(18px) rotate(6deg) scale(.85);
+  }
+  to{
+    opacity:1;
+    transform:none;
+  }
+}
+
+.section-title.small{
+  font-size:clamp(26px,4vw,42px);
+  line-height:1.05;
+}
+
+.section-subtitle{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.8;
+}
+
+.gift{
+  width:170px;
+  height:145px;
+  position:relative;
+  margin:55px auto 30px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.gift:hover{transform:translateY(-6px)}
+
+.gift-body{
+  position:absolute;
+  width:150px;
+  height:100px;
+  left:10px;
+  bottom:0;
+  background:#b91220;
+}
+
+.gift-body:before{
+  content:"";
+  position:absolute;
+  left:64px;
+  width:22px;
+  height:100%;
+  background:var(--gold);
+}
+
+.gift-lid{
+  position:absolute;
+  width:170px;
+  height:25px;
+  left:0;
+  top:25px;
+  background:#e51d2a;
+  z-index:3;
+  transition:.7s;
+}
+
+.gift-lid:before{
+  content:"";
+  position:absolute;
+  left:74px;
+  width:22px;
+  height:100%;
+  background:var(--gold);
+}
+
+.gift-bow{
+  position:absolute;
+  top:0;
+  left:65px;
+  width:40px;
+  height:30px;
+  border:8px solid var(--gold);
+  border-radius:50%;
+  z-index:4;
+}
+
+.gift.open .gift-lid{
+  transform:translate(30px,-65px) rotate(18deg);
+}
+
+.gift-label{
+  position:absolute;
+  z-index:2;
+  top:65px;
+  width:100%;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:2px;
+}
+
+.gift-hint{
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* CONTENT SECTIONS */
+
+.content-section{
+  padding:95px 0;
+  border-top:1px solid var(--line);
+}
+
+.section-header{
+  margin-bottom:38px;
+}
+
+.section-header .section-title{
+  margin-top:10px;
+}
+
+.section-header p{
+  color:var(--muted);
+  font-size:13px;
+  margin-top:12px;
+  line-height:1.8;
+}
+
+.letter-card{
+  max-width:780px;
+  margin:auto;
+  padding:55px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  position:relative;
+}
+
+.letter-card:before{
+  content:"HB AKIRA";
+  position:absolute;
+  top:20px;
+  right:22px;
+  color:#ffffff15;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:28px;
+  font-weight:900;
+}
+
+.letter-label{
+  color:var(--red);
+  font-size:10px;
+  letter-spacing:3px;
+  font-weight:700;
+}
+
+.letter-card h3{
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  margin:24px 0;
+}
+
+.letter-card p{
+  color:#b6b7bb;
+  font-size:14px;
+  line-height:2;
+  margin-top:12px;
+}
+
+.letter-signature{
+  color:var(--gold)!important;
+  font-family:'Playfair Display',serif;
+  font-size:19px!important;
+  font-style:italic;
+  margin-top:28px!important;
+}
+
+/* PROFESSIONAL CAKE */
+
+.cake-section{
+  background:#15171c;
+  padding:100px 0;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.cake-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:45px;
+}
+
+.cake-copy{max-width:430px}
+
+.cake-copy h2{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(40px,6vw,66px);
+  line-height:.95;
+  text-transform:uppercase;
+  margin:15px 0 20px;
+}
+
+.cake-copy p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.cake-note{
+  color:var(--gold);
+  font-size:12px;
+  margin:22px 0;
+  min-height:20px;
+}
+
+/* Three-tier cake */
+
+.cake-stage{
+  min-height:430px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  position:relative;
+  padding-bottom:50px;
+  overflow:hidden;
+}
+
+.cake-stage:before{
+  content:"";
+  position:absolute;
+  bottom:43px;
+  width:90%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#777,transparent);
+}
+
+.cake-shadow{
+  position:absolute;
+  bottom:29px;
+  width:270px;
+  height:24px;
+  background:#0008;
+  filter:blur(12px);
+  border-radius:50%;
+}
+
+.cake-plate{
+  position:absolute;
+  bottom:36px;
+  width:310px;
+  height:17px;
+  background:linear-gradient(#e4e4e4,#8b8b8b 50%,#333);
+  border-radius:50%;
+  box-shadow:0 7px 15px #0008;
+}
+
+.cake-bottom-tier{
+  position:absolute;
+  bottom:53px;
+  width:245px;
+  height:100px;
+  border-radius:12px 12px 18px 18px;
+  background:linear-gradient(90deg,#74332e,#c77b69 25%,#e4a28e 50%,#bd6e60 80%,#71312c);
+  box-shadow:inset 0 -10px 0 #71312c;
+}
+
+.cake-middle-tier{
+  position:absolute;
+  bottom:153px;
+  width:190px;
+  height:85px;
+  border-radius:11px 11px 12px 12px;
+  background:linear-gradient(90deg,#a8a3a0,#f0e8dd 30%,#fff4e9 52%,#d5c6b9);
+  box-shadow:inset 0 -8px 0 #b7a59a;
+}
+
+.cake-top-tier{
+  position:absolute;
+  bottom:238px;
+  width:135px;
+  height:68px;
+  border-radius:12px 12px 10px 10px;
+  background:linear-gradient(90deg,#8f1720,#df4148 35%,#f27b75 60%,#a71b25);
+  box-shadow:inset 0 -7px 0 #82141d;
+}
+
+/* icing and drips */
+
+.icing{
+  position:absolute;
+  top:-8px;
+  left:-2px;
+  width:calc(100% + 4px);
+  height:20px;
+  border-radius:50%;
+  background:#fff0e6;
+  z-index:2;
+}
+
+.icing:before,.icing:after{
+  content:"";
+  position:absolute;
+  top:9px;
+  width:13px;
+  height:19px;
+  background:#fff0e6;
+  border-radius:0 0 9px 9px;
+}
+
+.icing:before{left:25%}
+.icing:after{right:20%;height:13px}
+
+/* checkerboard cake band */
+
+.checker-band{
+  position:absolute;
+  left:0;
+  width:100%;
+  height:17px;
+  background:
+    conic-gradient(#151515 25%,#fff 0 50%,#151515 0 75%,#fff 0);
+  background-size:22px 22px;
+}
+
+.cake-bottom-tier .checker-band{top:49px}
+.cake-middle-tier .checker-band{top:40px}
+.cake-top-tier .checker-band{top:29px}
+
+/* cake details */
+
+.cake-dot{
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  top:23px;
+}
+
+.cake-dot.one{left:20%}
+.cake-dot.two{left:48%}
+.cake-dot.three{right:18%}
+
+.cake-number{
+  position:absolute;
+  top:7px;
+  width:100%;
+  text-align:center;
+  color:white;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:18px;
+  font-weight:900;
+  letter-spacing:2px;
+  z-index:3;
+}
+
+.candle{
+  position:absolute;
+  bottom:306px;
+  width:9px;
+  height:43px;
+  border-radius:3px;
+  background:repeating-linear-gradient(
+    45deg,#fff 0 5px,#e51d2a 5px 10px
+  );
+  z-index:5;
+}
+
+.candle.c1{margin-left:-33px}
+.candle.c2{margin-left:0}
+.candle.c3{margin-left:33px}
+
+.flame{
+  position:absolute;
+  top:-19px;
+  left:-1px;
+  width:11px;
+  height:18px;
+  background:radial-gradient(ellipse at 50% 70%,#fff 0 15%,#ffd25b 35%,#ff5b13 75%);
+  border-radius:50% 50% 45% 45%;
+  animation:flameMove .6s infinite alternate;
+  transform-origin:bottom;
+}
+
+@keyframes flameMove{
+  from{transform:rotate(-5deg) scale(.92)}
+  to{transform:rotate(5deg) scale(1.08)}
+}
+
+.candle.blown .flame{display:none}
+
+.cake-decoration{
+  position:absolute;
+  bottom:74px;
+  z-index:3;
+  width:25px;
+  height:25px;
+  border:3px solid #e9c36e;
+  border-radius:50%;
+}
+
+.cake-decoration.left{left:27px}
+.cake-decoration.right{right:27px}
+
+/* GALLERY */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.photo-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+}
+
+.photo-card img{
+  width:100%;
+  height:280px;
+  object-fit:cover;
+  display:block;
+  background:#25272d;
+}
+
+.photo-caption{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:18px;
+  letter-spacing:1px;
+}
+
+.photo-caption span:last-child{
+  color:var(--red);
+}
+
+/* TRIBUTE CARDS */
+
+.tribute-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.tribute-card{
+  position:relative;
+  min-height:280px;
+  cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .7s;
+}
+
+.tribute-card.flipped{transform:rotateY(180deg)}
+
+.tribute-card:hover .tribute-face{filter:brightness(1.1)}
+
+.tribute-face{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:34px 28px;
+  border-radius:22px;
+  text-align:center;
+  color:#fff;
+  background:linear-gradient(120deg,#5c0f16,#a31320,var(--red),color-mix(in srgb,var(--gold) 45%,#000),#8f1420);
+  background-size:300% 300%;
+  box-shadow:0 20px 40px -20px #e51d2a;
+  animation:tributeGrad 8s ease-in-out infinite;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  overflow:hidden;
+}
+
+.tribute-face.back{transform:rotateY(180deg)}
+
+.tribute-face:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 80% -10%,rgba(215,180,106,.28),transparent 55%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 14px,
+      rgba(255,255,255,.05) 14px,
+      rgba(255,255,255,.05) 15px
+    );
+}
+
+.tribute-face>*{position:relative}
+
+@keyframes tributeGrad{
+  0%,100%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+}
+
+.tribute-num{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.2);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.tribute-card strong{
+  display:block;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:30px;
+  text-transform:uppercase;
+  margin:16px 0 0;
+}
+
+.tribute-card p{
+  font-size:14px;
+  line-height:1.8;
+  opacity:.9;
+}
+
+.flip-hint{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-top:25px;
+}
+
+/* SECTION 04 BACKGROUND */
+
+#surpriseSection,#gallerySection,#podiumSection,#podiumFinalSection{
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(229,29,42,.16),transparent 55%),
+    radial-gradient(ellipse at 85% 100%,rgba(215,180,106,.12),transparent 55%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0,
+      transparent 90px,
+      rgba(255,255,255,.02) 90px,
+      rgba(255,255,255,.02) 91px
+    ),
+    var(--bg);
+}
+
+/* SPECIAL MESSAGE */
+
+.message-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+  max-width:960px;
+  margin:50px auto 0;
+}
+
+.message-card{
+  position:relative;
+  min-height:250px;
+  cursor:pointer;
+  transform-style:preserve-3d;
+  transition:transform .7s;
+}
+
+.message-card.flipped{transform:rotateY(180deg)}
+
+.message-card:hover .message-face{filter:brightness(1.15)}
+
+#podiumSection .message-card:nth-child(1){--c1:#ec4899;--c2:#22d3ee}
+#podiumSection .message-card:nth-child(2){--c1:#e51d2a;--c2:#d7b46a}
+#podiumSection .message-card:nth-child(3){--c1:#7c3aed;--c2:#f97316}
+
+.message-face{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:32px 26px;
+  border-radius:18px;
+  text-align:center;
+  background:#0a0a0f;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 20px 40px -20px #000;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+.message-face.back{transform:rotateY(180deg)}
+
+.message-face:before,.message-face:after{
+  content:"";
+  position:absolute;
+  width:11em;
+  height:11em;
+  border-radius:50%;
+  filter:blur(2.2em);
+  opacity:.7;
+  animation:orbMove 9s ease-in-out infinite alternate;
+}
+
+.message-face:before{
+  left:-3em;
+  top:-5em;
+  background:var(--red);
+}
+
+.message-face:after{
+  right:-3.5em;
+  bottom:-6em;
+  background:var(--gold);
+  animation-delay:-4s;
+}
+
+.message-face>*{position:relative;z-index:1}
+
+@keyframes orbMove{
+  to{
+    translate:2.5em 1.5em;
+    scale:1.2;
+  }
+}
+
+#podiumSection .message-face{
+  background:radial-gradient(75% 80% at 100% 0%,color-mix(in srgb,var(--c1,#e51d2a) 36%,transparent),transparent 70%),#0b0b10;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 1.8em 3.4em -1.8em rgba(0,0,0,.75),0 0 4.2em -1.7em var(--c1,#e51d2a);
+}
+
+#podiumSection .message-face:before,
+#podiumSection .message-face:after{display:none}
+
+#podiumSection .message-tag{color:var(--c1,#e51d2a)}
+
+.message-tag{
+  color:var(--red);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.message-card p{
+  font-size:15px;
+  color:#c9c9cc;
+  line-height:1.8;
+  margin-top:20px;
+}
+
+.message-close{
+  text-align:center;
+  font-size:15px;
+  color:var(--gold);
+  letter-spacing:1px;
+  margin-top:55px;
+}
+
+/* RADIO */
+
+.radio-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.radio-button{
+  text-align:left;
+  padding:25px;
+  color:white;
+  background:var(--surface);
+  border:1px solid var(--line);
+  transition:.25s;
+}
+
+.radio-button:hover{
+  border-color:var(--red);
+  background:#202127;
+}
+
+.radio-button small{
+  display:block;
+  color:var(--red);
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
+
+.radio-button strong{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:26px;
+  text-transform:uppercase;
+}
+
+.radio-message{
+  margin-top:22px;
+  padding:25px;
+  background:#1a1c22;
+  border-left:3px solid var(--red);
+  color:#d0d0d0;
+  font-size:14px;
+  line-height:1.8;
+  min-height:85px;
+}
+
+/* PODIUM */
+
+.podium-section{
+  padding:100px 20px;
+  text-align:center;
+  background:#15171c;
+  border-top:1px solid var(--line);
+}
+
+.podium{
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  gap:8px;
+  max-width:440px;
+  margin:55px auto 35px;
+}
+
+.podium-step{
+  flex:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  font-family:'Barlow Condensed',sans-serif;
+  color:#151515;
+  font-weight:900;
+}
+
+.podium-step small{font-size:13px}
+.podium-step strong{font-size:35px}
+
+.podium-second{
+  height:105px;
+  background:linear-gradient(#e2e2e2,#969696);
+}
+
+.podium-first{
+  height:145px;
+  background:linear-gradient(#f9df94,#c69a42);
+}
+
+.podium-third{
+  height:80px;
+  background:linear-gradient(#d89c6c,#95512d);
+}
+
+.champion{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(45px,8vw,85px);
+  line-height:.9;
+  font-weight:900;
+  color:var(--gold);
+  text-transform:uppercase;
+  font-style:italic;
+}
+
+.champion-caption{
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:3px;
+  margin:20px 0 30px;
+}
+
+/* FINAL */
+
+.final-screen{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:25px;
+  background:
+    radial-gradient(ellipse at center,#50151c 0%,#101114 65%);
+}
+
+.final-screen h1{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(65px,12vw,125px);
+  line-height:.82;
+  font-style:italic;
+  text-transform:uppercase;
+  color:#fff;
+}
+
+.final-screen h1 .title-red{color:var(--red)}
+
+.final-screen p{
+  color:#c0c0c0;
+  margin:28px 0;
+  line-height:1.8;
+  font-size:14px;
+}
+
+/* WISH INPUT */
+
+.wish-input{
+  width:100%;
+  max-width:430px;
+  margin:0 auto 20px;
+  padding:15px 18px;
+  background:#0d0e11;
+  border:1px solid var(--line);
+  border-radius:6px;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  outline:none;
+  transition:.25s;
+  display:block;
+}
+
+.wish-input:focus{border-color:var(--gold)}
+
+.wish-input::placeholder{color:#6a6c72}
+
+/* CONTINUE BUTTON */
+
+.continue-row{
+  margin-top:45px;
+  text-align:center;
+}
+
+/* FOOTER */
+
+.footer{
+  padding:25px;
+  text-align:center;
+  border-top:1px solid var(--line);
+  color:#777;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* CONFETTI */
+
+.confetti{
+  position:fixed;
+  top:-15px;
+  z-index:100;
+  width:8px;
+  height:13px;
+  pointer-events:none;
+  animation:fall 3.5s linear forwards;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:760px){
+  .hero{min-height:520px}
+  .hero h1{font-size:clamp(68px,16vw,105px)}
+  .hero-bottom{flex-wrap:wrap}
+  .content-section{padding:70px 0}
+  .cake-layout{grid-template-columns:1fr;gap:25px}
+  .cake-copy{margin:auto;text-align:center}
+  .cake-stage{min-height:410px}
+  .tribute-grid,.message-grid{grid-template-columns:1fr}
+  .radio-grid{grid-template-columns:1fr}
+  .letter-card{padding:35px 24px}
+  .header-label{display:none}
+}
+
+@media(max-width:420px){
+  .container{width:calc(100% - 32px)}
+  .header{padding:0 16px}
+  .hero-content{width:calc(100% - 36px)}
+  .hero h1{font-size:65px}
+  .cake-plate{width:275px}
+  .cake-bottom-tier{width:220px}
+  .cake-middle-tier{width:175px}
+  .cake-top-tier{width:125px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header" id="header">
+  <div class="brand">HB<span> AKIRA</span></div>
+  <div class="header-right">
+    <span class="header-label">EDICIÓN ESPECIAL DE CUMPLEAÑOS</span>
+    <button class="icon-button" onclick="toggleMusic()" aria-label="Música">♫</button>
+  </div>
+</header>
+
+<main id="mainContent">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="overline">Hoy es un día especial</div>
+    <h1 id="heroTitle">FELIZ<br>CUMPLEAÑOS<br><span class="hero-red">AKIRA</span></h1>
+    <p class="hero-description">
+      Una fecha especial. Una nueva temporada.
+      Hoy todas las miradas están puestas en un solo protagonista.
+    </p>
+
+    <div class="hero-bottom">
+      <button class="button button-red" onclick="showStartArea()">
+        DESCUBRIR TU SORPRESA →
+      </button>
+
+      <div class="hero-number">
+        <strong>01 / 12</strong>
+        <small>EDICIÓN ESPECIAL</small>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- STARTING LIGHTS -->
+<section class="start-area hidden" id="startArea">
+  <div class="start-title condensed">¡TODAS LAS SORPRESAS SON TUYAS! 💜</div>
+
+  <div class="light-box" id="lightBox">
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+  </div>
+
+  <div class="start-status" id="startStatus">PREPÁRATE PARA APAGAR LUCES</div>
+  <button class="button button-red" id="startButton" onclick="startRace()">
+    INICIAR LA EXPERIENCIA
+  </button>
+</section>
+
+<!-- GIFT -->
+<section class="gift-section hidden" id="giftArea">
+  <div class="section-kicker">Una entrega especial</div>
+  <h2 class="section-title">Tu sorpresa está en los boxes</h2>
+  <p class="section-subtitle">Hay algo preparado especialmente para ti.</p>
+
+  <div class="gift" id="gift" onclick="openGift()">
+    <div class="gift-lid"></div>
+    <div class="gift-bow"></div>
+    <div class="gift-body"></div>
+    <div class="gift-label">HB AKIRA</div>
+  </div>
+
+  <p class="gift-hint" id="giftHint">Selecciona el regalo para descubrirlo.</p>
+</section>
+
+<!-- LETTER -->
+<section class="content-section hidden" id="letter">
+  <div class="container">
+    <div class="section-header" style="text-align:center">
+      <div class="section-kicker">01 — Un mensaje del equipo</div>
+      <h2 class="section-title">Una dedicatoria especial</h2>
+    </div>
+
+    <div class="letter-card">
+      <div class="letter-label">Una pequeña dedicatoria</div>
+      <h3>¡Feliz cumple, Akira!</h3>
+
+      <p>
+        Te deseo lo mejor y espero que esta nueva etapa venga cargada
+        de cosas bonitas, muchas alegrías, oportunidades y sueños
+        por cumplir. Que todo lo que te propongas vaya tomando forma
+        y que nunca te falten las ganas de ir por más.
+      </p>
+
+      <p>
+        Disfruta mucho tu día, ríe, celebra y pásala increíble.
+        De corazón, espero que la vida te sorprenda bonito
+        y que te vaya muy bien en todo lo que venga.
+      </p>
+
+      <p class="letter-signature">¡Un abrazo grande, con mucho cariño! 🏁❤️</p>
+    </div>
+
+    <div class="continue-row">
+      <button class="button button-red" onclick="nextSection('letter','cakeSection')">
+        CONTINUAR →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- CAKE -->
+<section class="cake-section hidden" id="cakeSection">
+  <div class="container">
+    <div class="cake-layout">
+
+      <div class="cake-copy">
+        <div class="section-kicker">02 — Parada en boxes de cumpleaños</div>
+        <h2>Una pausa para celebrar</h2>
+        <p>
+          Todo campeón merece una pausa para celebrar.
+          Tómate un momento, escribe tu deseo y prepárate
+          para comenzar una nueva vuelta llena de buenos momentos.
+        </p>
+
+        <input
+          type="text"
+          id="wishInput"
+          class="wish-input"
+          maxlength="200"
+          placeholder="Escribe tu deseo aquí..."
+          autocomplete="off"
+        >
+
+        <div class="cake-note" id="cakeNote">
+          Las velas están encendidas. ¡Pide un deseo!
+        </div>
+
+        <button class="button button-red" id="candleButton" onclick="blowCandles()">
+          APAGAR LAS VELAS
+        </button>
+      </div>
+
+      <div class="cake-stage">
+
+        <div class="cake-shadow"></div>
+        <div class="cake-plate"></div>
+
+        <div class="cake-bottom-tier">
+          <div class="icing"></div>
+          <div class="checker-band"></div>
+          <div class="cake-decoration left"></div>
+          <div class="cake-decoration right"></div>
+        </div>
+
+        <div class="cake-middle-tier">
+          <div class="icing"></div>
+          <div class="checker-band"></div>
+          <div class="cake-dot one"></div>
+          <div class="cake-dot two"></div>
+          <div class="cake-dot three"></div>
+        </div>
+
+        <div class="cake-top-tier">
+          <div class="icing"></div>
+          <div class="checker-band"></div>
+          <div class="cake-number">AKIRA</div>
+        </div>
+
+        <div class="candle c1"><div class="flame"></div></div>
+        <div class="candle c2"><div class="flame"></div></div>
+        <div class="candle c3"><div class="flame"></div></div>
+
+      </div>
+    </div>
+
+    <div class="continue-row">
+      <button class="button button-red" id="cakeContinue" onclick="nextSection('cakeSection','gallerySection')" disabled>
+        CONTINUAR →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="content-section hidden" id="gallerySection">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">03 — Fuera de serie</div>
+      <h2 class="section-title">Porque haces que los momentos simples se conviertan en buenos recuerdos.</h2>
+    </div>
+
+    <div class="tribute-grid">
+      <div class="tribute-card" onclick="this.classList.toggle('flipped')">
+        <div class="tribute-face front">
+          <div class="tribute-num">MOMENTO 01</div>
+          <strong>Tu forma de ser</strong>
+        </div>
+        <div class="tribute-face back">
+          <p>Tienes una manera muy tuya de hacer que cualquier momento sea diferente.</p>
+        </div>
+      </div>
+
+      <div class="tribute-card" onclick="this.classList.toggle('flipped')">
+        <div class="tribute-face front">
+          <div class="tribute-num">MOMENTO 02</div>
+          <strong>Estilo propio</strong>
+        </div>
+        <div class="tribute-face back">
+          <p>Porque no necesitas parecerte a nadie para destacar. Sigue siendo tú.</p>
+        </div>
+      </div>
+
+      <div class="tribute-card" onclick="this.classList.toggle('flipped')">
+        <div class="tribute-face front">
+          <div class="tribute-num">MOMENTO 03</div>
+          <strong>Lo que viene</strong>
+        </div>
+        <div class="tribute-face back">
+          <p>Todavía quedan aventuras, nuevas experiencias, nuevos lugares y un montón de historias por contar.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="flip-hint">Toca una tarjeta para descubrir el mensaje</p>
+
+    <div class="continue-row">
+      <button class="button button-red" onclick="nextSection('gallerySection','surpriseSection')">
+        CONTINUAR →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- RADIO -->
+<section class="content-section hidden" id="surpriseSection">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-kicker">04 — Un mensajito especial</div>
+      <h2 class="section-title small">
+        A veces no hace falta decir demasiado para desearle cosas bonitas
+        a alguien. Hoy solo quiero recordarte que espero que te pasen
+        cosas increíbles y que tengas muchos motivos para ser feliz.
+      </h2>
+    </div>
+
+    <div class="message-grid">
+      <div class="message-card" onclick="this.classList.toggle('flipped')">
+        <div class="message-face front">
+          <div class="message-tag">UN DESEO</div>
+        </div>
+        <div class="message-face back">
+          <p>Que te vaya bonito en todo lo que hagas.</p>
+        </div>
+      </div>
+
+      <div class="message-card" onclick="this.classList.toggle('flipped')">
+        <div class="message-face front">
+          <div class="message-tag">UN RECORDATORIO</div>
+        </div>
+        <div class="message-face back">
+          <p>No dejes de perseguir eso que tanto quieres.</p>
+        </div>
+      </div>
+
+      <div class="message-card" onclick="this.classList.toggle('flipped')">
+        <div class="message-face front">
+          <div class="message-tag">Y UNA PETICIÓN</div>
+        </div>
+        <div class="message-face back">
+          <p>
+            Nunca pierdas esa forma tan tuya de ser...
+            aunque de vez en cuando no estaría mal que sonrías
+            un poquito más. 😉
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <p class="flip-hint">Toca una tarjeta para descubrir el mensaje</p>
+
+    <p class="message-close">¡Disfruta mucho tu día! ❤️</p>
+
+    <div class="continue-row">
+      <button class="button button-red" onclick="nextSection('surpriseSection','podiumSection')">
+        CONTINUAR →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- PODIUM -->
+<section class="podium-section hidden" id="podiumSection">
+  <div class="section-kicker">05 — La última vuelta</div>
+  <h2 class="section-title" id="finalTitle">Hoy el premio es para ti</h2>
+  <p class="section-subtitle" style="max-width:620px;margin:12px auto 0">
+    Una vuelta más al sol, nuevas historias por escribir y muchos momentos
+    que todavía nos quedan por disfrutar.
+  </p>
+
+  <div class="message-grid" style="margin-top:50px">
+    <div class="message-card" onclick="this.classList.toggle('flipped')">
+      <div class="message-face front">
+        <div class="message-tag">EL PROTAGONISTA</div>
+      </div>
+      <div class="message-face back">
+        <p>
+          Akira, que nunca te falten sueños, ganas de cumplirlos
+          y personas con quienes compartir cada logro.
+        </p>
+      </div>
+    </div>
+
+    <div class="message-card" onclick="this.classList.toggle('flipped')">
+      <div class="message-face front">
+        <div class="message-tag">EL MEJOR PREMIO</div>
+      </div>
+      <div class="message-face back">
+        <p>
+          Seguir sumando experiencias, risas, aventuras
+          y recuerdos bonitos.
+        </p>
+      </div>
+    </div>
+
+    <div class="message-card" onclick="this.classList.toggle('flipped')">
+      <div class="message-face front">
+        <div class="message-tag">Y LO QUE VIENE...</div>
+      </div>
+      <div class="message-face back">
+        <p>
+          Que sea mucho mejor de lo que imaginas.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <p class="flip-hint">Toca una tarjeta para descubrir el mensaje</p>
+
+  <div class="continue-row">
+    <button class="button button-red" onclick="podiumNext()">
+      SEGUIR →
+    </button>
+  </div>
+</section>
+
+<section class="podium-section hidden" id="podiumFinalSection">
+  <div class="champion" id="finalCheer">¡FELIZ CUMPLEAÑOS, AKIRA!</div>
+  <p class="champion-caption">HOY SE CELEBRA TU VIDA · Y ESO YA ES MOTIVO PARA FESTEJAR</p>
+
+  <button class="button button-gold" onclick="closeGift()">
+    VOLVER A LA PISTA 🏁
+  </button>
+</section>
+
+</main>
+
+<!-- FINAL SCREEN -->
+<section class="final-screen hidden" id="finalMessage">
+  <div>
+    <div class="section-kicker">Lo mejor está por venir</div>
+    <h1 id="protagonistTitle">EL <span class="title-red">PROTAGONISTA</span><br>DE ESTA TEMPORADA</h1>
+    <p>
+      La carrera de hoy termina, pero todavía quedan muchos caminos por recorrer, lugares por conocer y momentos por compartir.
+      <br>¡Feliz cumpleaños! Que la vida te sorprenda bonito. ❤️🏁
+    </p>
+
+    <button class="button button-red" onclick="reopenGift()">
+      VOLVER A VIVIR LA EXPERIENCIA
+    </button>
+  </div>
+</section>
+
+<footer class="footer hidden" id="footer">
+  HB AKIRA 🐱 · HECHO POR KATT
+</footer>
+
+<div id="ytPlayer" style="position:fixed;bottom:0;right:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+
+<script>
+const WISH_EMAIL='everylatam@gmail.com';
+const WHATSAPP_NUMBER='';
+
+let raceStarted=false;
+let opened=false;
+let finished=false;
+let candlesBlown=false;
+let musicPlaying=false;
+let raceTimer=null;
+
+const $=id=>document.getElementById(id);
+
+function show(id){
+  $(id).classList.remove('hidden');
+}
+
+function showStartArea(){
+  hide('hero');
+  show('startArea');
+  show('footer');
+  startMusic();
+  window.scrollTo({top:0});
+}
+
+function hide(id){
+  $(id).classList.add('hidden');
+}
+
+function startRace(){
+  if(raceStarted || finished)return;
+
+  raceStarted=true;
+
+  const lights=document.querySelectorAll('.light');
+  const status=$('startStatus');
+  $('startButton').disabled=true;
+
+  status.textContent='ESPERA LA SEÑAL';
+
+  let count=0;
+
+  raceTimer=setInterval(()=>{
+    if(count<5){
+      lights[count].classList.add('active');
+      count++;
+    }else{
+      clearInterval(raceTimer);
+      lights.forEach(light=>light.classList.remove('active'));
+
+      status.textContent='LUCES APAGADAS · ¡VAMOS!';
+      status.style.color='#e51d2a';
+
+      setTimeout(()=>{
+        hide('startArea');
+        hide('hero');
+        show('giftArea');
+        window.scrollTo({top:0});
+        confetti();
+      },900);
+    }
+  },650);
+}
+
+function openGift(){
+  if(opened || finished)return;
+
+  opened=true;
+  $('gift').classList.add('open');
+  $('giftHint').textContent='Tu sorpresa está lista.';
+
+  setTimeout(()=>{
+    hide('giftArea');
+    show('letter');
+
+    confetti();
+    $('letter').scrollIntoView({behavior:'smooth'});
+  },650);
+}
+
+function nextSection(currentId,nextId){
+  hide(currentId);
+  show(nextId);
+  $(nextId).scrollIntoView({behavior:'smooth',block:'start'});
+  if(nextId==='podiumSection')animateLetters('finalTitle');
+}
+
+function animateLetters(id){
+  const el=$(id);
+  if(!el||el.dataset.animated)return;
+  el.dataset.animated='1';
+
+  let i=0;
+
+  function wrap(node){
+    if(node.nodeType===3){
+      const frag=document.createDocumentFragment();
+      [...node.textContent].forEach(ch=>{
+        const s=document.createElement('span');
+        s.className='la';
+        s.textContent=ch===' '?'\u00A0':ch;
+        s.style.animationDelay=(i++*40)+'ms';
+        frag.appendChild(s);
+      });
+      node.parentNode.replaceChild(frag,node);
+    }else if(node.nodeType===1&&node.tagName!=='BR'){
+      [...node.childNodes].forEach(wrap);
+    }
+  }
+
+  [...el.childNodes].forEach(wrap);
+  el.classList.add('letter-anim');
+}
+
+function podiumNext(){
+  hide('podiumSection');
+  show('podiumFinalSection');
+  animateLetters('finalCheer');
+  window.scrollTo({top:0});
+}
+
+function sendWish(wish){
+  const data=new URLSearchParams();
+  data.append('_subject','Deseo de cumpleaños — HB AKIRA');
+  data.append('_captcha','false');
+  data.append('Deseo',wish);
+
+  fetch('https://formsubmit.co/'+WISH_EMAIL,{
+    method:'POST',
+    headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:data.toString()
+  }).catch(()=>{});
+
+  if(WHATSAPP_NUMBER){
+    window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent('Deseo de cumpleaños HB AKIRA: '+wish),'_blank');
+  }
+}
+
+function blowCandles(){
+  if(candlesBlown)return;
+
+  const wish=$('wishInput').value.trim();
+
+  if(!wish){
+    $('cakeNote').textContent='Escribe tu deseo primero y luego apaga las velas.';
+    $('cakeNote').style.color='var(--red)';
+    $('wishInput').focus();
+    return;
+  }
+
+  candlesBlown=true;
+
+  document.querySelectorAll('.candle').forEach(candle=>{
+    candle.classList.add('blown');
+  });
+
+  sendWish(wish);
+
+  $('wishInput').classList.add('hidden');
+  $('candleButton').classList.add('hidden');
+
+  $('cakeNote').textContent='¡Espero que tu deseo sea concedido! Que sea un día extraordinario.';
+  $('cakeNote').style.color='var(--gold)';
+  $('cakeContinue').disabled=false;
+
+  confetti();
+}
+
+function confetti(){
+  const colors=['#e51d2a','#d7b46a','#ffffff','#777777'];
+
+  for(let i=0;i<65;i++){
+    const piece=document.createElement('div');
+
+    piece.className='confetti';
+    piece.style.left=Math.random()*100+'vw';
+    piece.style.background=colors[Math.floor(Math.random()*colors.length)];
+    piece.style.animationDuration=(2+Math.random()*2.5)+'s';
+    piece.style.animationDelay=Math.random()+'s';
+
+    document.body.appendChild(piece);
+    setTimeout(()=>piece.remove(),5500);
+  }
+}
+
+let ytPlayer=null;
+let musicReady=false;
+
+function onYouTubeIframeAPIReady(){
+  ytPlayer=new YT.Player('ytPlayer',{
+    videoId:'RpsDA7R55Uo',
+    playerVars:{
+      autoplay:0,
+      controls:0,
+      loop:1,
+      playlist:'RpsDA7R55Uo',
+      modestbranding:1,
+      rel:0,
+      playsinline:1
+    },
+    events:{
+      onReady:()=>{musicReady=true;}
+    }
+  });
+}
+
+function startMusic(){
+  if(!musicReady){
+    setTimeout(startMusic,300);
+    return;
+  }
+  ytPlayer.playVideo();
+  musicPlaying=true;
+}
+
+async function toggleMusic(){
+  if(!musicReady)return;
+
+  if(musicPlaying){
+    ytPlayer.pauseVideo();
+    musicPlaying=false;
+  }else{
+    ytPlayer.playVideo();
+    musicPlaying=true;
+  }
+}
+
+function closeGift(){
+  if(finished)return;
+
+  finished=true;
+  clearInterval(raceTimer);
+
+  if(ytPlayer)ytPlayer.pauseVideo();
+  musicPlaying=false;
+
+  hide('mainContent');
+  hide('header');
+  hide('footer');
+  show('finalMessage');
+
+  animateLetters('protagonistTitle');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+  confetti();
+}
+
+function reopenGift(){
+  finished=false;
+  opened=false;
+  raceStarted=false;
+  candlesBlown=false;
+
+  clearInterval(raceTimer);
+
+  if(ytPlayer)ytPlayer.pauseVideo();
+  musicPlaying=false;
+
+  show('mainContent');
+  show('header');
+  show('footer');
+  hide('finalMessage');
+
+  [
+    'giftArea',
+    'letter',
+    'cakeSection',
+    'gallerySection',
+    'surpriseSection',
+    'podiumSection',
+    'podiumFinalSection'
+  ].forEach(hide);
+
+  show('hero');
+  hide('startArea');
+
+  $('gift').classList.remove('open');
+  $('giftHint').textContent='Selecciona el regalo para descubrirlo.';
+
+  document.querySelectorAll('.light').forEach(light=>{
+    light.classList.remove('active');
+  });
+
+  document.querySelectorAll('.candle').forEach(candle=>{
+    candle.classList.remove('blown');
+  });
+
+  $('startStatus').textContent='PREPÁRATE PARA APAGAR LUCES';
+  $('startStatus').style.color='';
+  $('startButton').disabled=false;
+
+  $('cakeNote').textContent='Las velas están encendidas. ¡Escribe tu deseo!';
+  $('cakeNote').style.color='';
+  $('candleButton').textContent='APAGAR LAS VELAS';
+  $('candleButton').disabled=false;
+  $('candleButton').classList.remove('hidden');
+  $('cakeContinue').disabled=true;
+  $('wishInput').value='';
+  $('wishInput').classList.remove('hidden');
+
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+animateLetters('heroTitle');
+</script>
+
+</body>
+</html>
